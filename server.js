@@ -148,7 +148,7 @@ app.post("/api/admin/assign-codes", async (req, res) => {
 app.use((req, res) => res.status(404).json({ error: "Endpoint not found" }));
 
 // Start server
-const PORT = 8000;
+const PORT = 9000;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
