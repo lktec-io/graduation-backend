@@ -116,7 +116,7 @@ app.post("/api/verify", async (req, res) => {
     }
 
     // mark as checked in
-    await queryAsync("UPDATE guests SET checked_in = 1, checkin_time = NOW() WHERE id = ?", [guest.id]);
+    await queryAsync("UPDATE graduation SET checked_in = 1, checkin_time = NOW() WHERE id = ?", [guest.id]);
 
     console.log(`✅ ${guest.name} verified and checked-in`);
     // Return updated guest (fetch fresh)
@@ -148,7 +148,7 @@ app.post("/api/admin/assign-codes", async (req, res) => {
 app.use((req, res) => res.status(404).json({ error: "Endpoint not found" }));
 
 // Start server
-const PORT = 7000;
+const PORT = 8000;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
