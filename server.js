@@ -58,6 +58,11 @@ app.get("/api/graduation", async (req, res) => {
 // ✅ API: Get guest by UUID
 app.get("/api/graduation/:uuid", async (req, res) => {
   const { uuid } = req.params;
+
+  
+  uuid = uuid.trim().toLowerCase(); // sanitize input
+
+  
   console.log("🔍 graduation requested:", uuid);
   try {
     const results = await queryAsync("SELECT * FROM graduation WHERE uuid = ?", [uuid]);
