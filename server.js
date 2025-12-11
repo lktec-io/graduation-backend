@@ -65,7 +65,7 @@ app.get("/api/graduation/:uuid", async (req, res) => {
 
   console.log("🔍 graduation requested:", uuid);
   try {
-    const results = await queryAsync("SELECT * FROM graduation WHERE uuid = ?", [uuid]);
+    const results = await queryAsync("SELECT * FROM graduation WHERE LOWER(uuid) = ?", [uuid]);
     if (!results || results.length === 0) {
       console.log("⚠️ Guest not found for UUID:", uuid);
       return res.status(404).json({ message: "Guest not found" });
