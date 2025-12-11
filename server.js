@@ -60,9 +60,9 @@ app.get("/api/graduation/:uuid", async (req, res) => {
   const { uuid } = req.params;
 
   
-  uuid = uuid.trim().toLowerCase(); // sanitize input
+  uuid = uuid.trim().toLowerCase().replace(/\/$/, ""); // ondoa slash mwisho
 
-  
+
   console.log("🔍 graduation requested:", uuid);
   try {
     const results = await queryAsync("SELECT * FROM graduation WHERE uuid = ?", [uuid]);
